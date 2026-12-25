@@ -1,0 +1,9 @@
+# The checks of this repository: MolCrafts/molcrafts-ci/docs/ci.md.
+[check.test]
+paths = ["molopt/*", "tests/*", "examples/*", "pyproject.toml"]
+python = ["3.12", "3.13"]
+run = "uv run --isolated --no-project --with-editable '.[dev]' pytest -q"
+
+[check.lint]
+stage = "master"
+run = "uvx pre-commit run --all-files --show-diff-on-failure"
